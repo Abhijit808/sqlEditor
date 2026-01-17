@@ -1,0 +1,1505 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question_id": "q-1",
+      "solution_id": "s-1",
+      "name": "List all users with id, email, and created_at",
+      "description": "Write an SQL query to solve this question.",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 2,
+      "question_id": "q-2",
+      "solution_id": "s-2",
+      "name": "Fetch all tournaments that are published and not archived",
+      "description": "Write an SQL query to solve this question.",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 3,
+      "question_id": "q-3",
+      "solution_id": "s-3",
+      "name": "Show all events belonging to a given tournament",
+      "description": "Write an SQL query to solve this question.",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 4,
+      "question_id": "q-4",
+      "solution_id": "s-4",
+      "name": "List all teams for a specific event",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 5,
+      "question_id": "q-5",
+      "solution_id": "s-5",
+      "name": "Find all courts available in a given venue",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 6,
+      "question_id": "q-6",
+      "solution_id": "s-6",
+      "name": "Fetch all court desks for a venue",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 7,
+      "question_id": "q-7",
+      "solution_id": "s-7",
+      "name": "List all pods under a specific court desk",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 8,
+      "question_id": "q-8",
+      "solution_id": "s-8",
+      "name": "Get all matches with status pending",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 9,
+      "question_id": "q-9",
+      "solution_id": "s-9",
+      "name": "Count total number of users",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 10,
+      "question_id": "q-10",
+      "solution_id": "s-10",
+      "name": "Count total number of tournaments",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 11,
+      "question_id": "q-11",
+      "solution_id": "s-11",
+      "name": "Show all registrations for a given event",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 12,
+      "question_id": "q-12",
+      "solution_id": "s-12",
+      "name": "Fetch users who have at least one profile",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 13,
+      "question_id": "q-13",
+      "solution_id": "s-13",
+      "name": "List all players with a dupr_rating greater than 4.0",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 14,
+      "question_id": "q-14",
+      "solution_id": "s-14",
+      "name": "Find all teams where player1_id = player2_id",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 15,
+      "question_id": "q-15",
+      "solution_id": "s-15",
+      "name": "List all payments with status completed",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 16,
+      "question_id": "q-16",
+      "solution_id": "s-16",
+      "name": "Fetch all coupons that are active",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 17,
+      "question_id": "q-17",
+      "solution_id": "s-17",
+      "name": "List tournaments created by a specific user",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 18,
+      "question_id": "q-18",
+      "solution_id": "s-18",
+      "name": "Find all matches scheduled on a specific date",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 19,
+      "question_id": "q-19",
+      "solution_id": "s-19",
+      "name": "Get all registrations that need a partner",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 20,
+      "question_id": "q-20",
+      "solution_id": "s-20",
+      "name": "List all sanctioning bodies that are active",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 21,
+      "question_id": "q-21",
+      "solution_id": "s-21",
+      "name": "Show all partner invitations with status PENDING",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 22,
+      "question_id": "q-22",
+      "solution_id": "s-22",
+      "name": "Find all venues in a specific city",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 23,
+      "question_id": "q-23",
+      "solution_id": "s-23",
+      "name": "Fetch all courts of type indoor",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 24,
+      "question_id": "q-24",
+      "solution_id": "s-24",
+      "name": "Get all users who have a phone number",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 25,
+      "question_id": "q-25",
+      "solution_id": "s-25",
+      "name": "List tournaments that allow multiple coupons",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 26,
+      "question_id": "q-26",
+      "solution_id": "s-26",
+      "name": "Find all teams created after a given date",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 27,
+      "question_id": "q-27",
+      "solution_id": "s-27",
+      "name": "Show all matches played on a specific court",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 28,
+      "question_id": "q-28",
+      "solution_id": "s-28",
+      "name": "Fetch all court–courtDesk mappings",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 29,
+      "question_id": "q-29",
+      "solution_id": "s-29",
+      "name": "List all matches that are completed",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 30,
+      "question_id": "q-30",
+      "solution_id": "s-30",
+      "name": "Count number of events per tournament",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 31,
+      "question_id": "q-31",
+      "solution_id": "s-31",
+      "name": "Show all players with no matches played",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 32,
+      "question_id": "q-32",
+      "solution_id": "s-32",
+      "name": "List all tournaments without a club",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 33,
+      "question_id": "q-33",
+      "solution_id": "s-33",
+      "name": "Fetch all pods that are unassigned",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 34,
+      "question_id": "q-34",
+      "solution_id": "s-34",
+      "name": "Get all registrations with status waiting_list",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 35,
+      "question_id": "q-35",
+      "solution_id": "s-35",
+      "name": "List all user roles assigned to users",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 36,
+      "question_id": "q-36",
+      "solution_id": "s-36",
+      "name": "Fetch all matches that went to walkover",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 37,
+      "question_id": "q-37",
+      "solution_id": "s-37",
+      "name": "Show all tournaments that are soft-deleted",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 38,
+      "question_id": "q-38",
+      "solution_id": "s-38",
+      "name": "List all matches with bestOf = 3",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 39,
+      "question_id": "q-39",
+      "solution_id": "s-39",
+      "name": "Fetch all players who have won at least one match",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 40,
+      "question_id": "q-40",
+      "solution_id": "s-40",
+      "name": "List all registrations without payment",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 41,
+      "question_id": "q-41",
+      "solution_id": "s-41",
+      "name": "Show all coupons created by a specific user",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 42,
+      "question_id": "q-42",
+      "solution_id": "s-42",
+      "name": "Fetch all clubs with a Stripe account connected",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 43,
+      "question_id": "q-43",
+      "solution_id": "s-43",
+      "name": "List all events requiring a partner",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 44,
+      "question_id": "q-44",
+      "solution_id": "s-44",
+      "name": "Get all matches with notes filled",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 45,
+      "question_id": "q-45",
+      "solution_id": "s-45",
+      "name": "Show all courts with no matches",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 46,
+      "question_id": "q-46",
+      "solution_id": "s-46",
+      "name": "Fetch all users who never registered for a tournament",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 47,
+      "question_id": "q-47",
+      "solution_id": "s-47",
+      "name": "List all tournaments with no events",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "subqueries"
+    },
+    {
+      "id": 48,
+      "question_id": "q-48",
+      "solution_id": "s-48",
+      "name": "Show all matches with a winner decided",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "all"
+    },
+    {
+      "id": 49,
+      "question_id": "q-49",
+      "solution_id": "s-49",
+      "name": "Count total number of matches",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "joins"
+    },
+    {
+      "id": 50,
+      "question_id": "q-50",
+      "solution_id": "s-50",
+      "name": "Fetch the latest 10 registrations",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "easy",
+      "topic": "unions"
+    },
+    {
+      "id": 51,
+      "question_id": "q-51",
+      "solution_id": "s-51",
+      "name": "Count number of registrations per tournament",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 52,
+      "question_id": "q-52",
+      "solution_id": "s-52",
+      "name": "Count number of teams per event",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 53,
+      "question_id": "q-53",
+      "solution_id": "s-53",
+      "name": "Find tournaments with more than 50 registrations",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 54,
+      "question_id": "q-54",
+      "solution_id": "s-54",
+      "name": "List events where registrations exceed maxParticipants",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 55,
+      "question_id": "q-55",
+      "solution_id": "s-55",
+      "name": "Get total revenue per tournament",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 56,
+      "question_id": "q-56",
+      "solution_id": "s-56",
+      "name": "Find tournaments with zero revenue",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 57,
+      "question_id": "q-57",
+      "solution_id": "s-57",
+      "name": "List players who played more than 5 matches",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 58,
+      "question_id": "q-58",
+      "solution_id": "s-58",
+      "name": "Count matches handled by each court desk",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 59,
+      "question_id": "q-59",
+      "solution_id": "s-59",
+      "name": "Show average dupr_rating per event",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 60,
+      "question_id": "q-60",
+      "solution_id": "s-60",
+      "name": "Find events where average rating is above 4.5",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 61,
+      "question_id": "q-61",
+      "solution_id": "s-61",
+      "name": "List tournaments that have at least one sanctioned request approved",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 62,
+      "question_id": "q-62",
+      "solution_id": "s-62",
+      "name": "Count number of pods per court desk",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 63,
+      "question_id": "q-63",
+      "solution_id": "s-63",
+      "name": "Show users who have multiple profiles",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 64,
+      "question_id": "q-64",
+      "solution_id": "s-64",
+      "name": "Find events with no teams",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 65,
+      "question_id": "q-65",
+      "solution_id": "s-65",
+      "name": "Get matches per court per day",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 66,
+      "question_id": "q-66",
+      "solution_id": "s-66",
+      "name": "Find users who created tournaments but never registered",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 67,
+      "question_id": "q-67",
+      "solution_id": "s-67",
+      "name": "Show registrations per event grouped by status",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 68,
+      "question_id": "q-68",
+      "solution_id": "s-68",
+      "name": "List tournaments with no registrations",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 69,
+      "question_id": "q-69",
+      "solution_id": "s-69",
+      "name": "Count number of matches per stage",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 70,
+      "question_id": "q-70",
+      "solution_id": "s-70",
+      "name": "Show total wins per player",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 71,
+      "question_id": "q-71",
+      "solution_id": "s-71",
+      "name": "Find players who lost more matches than they won",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 72,
+      "question_id": "q-72",
+      "solution_id": "s-72",
+      "name": "List teams that never won a match",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 73,
+      "question_id": "q-73",
+      "solution_id": "s-73",
+      "name": "Find events that have both singles and doubles teams",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 74,
+      "question_id": "q-74",
+      "solution_id": "s-74",
+      "name": "Show courts that were never assigned to a court desk",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 75,
+      "question_id": "q-75",
+      "solution_id": "s-75",
+      "name": "Find tournaments where registration closed before start date",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 76,
+      "question_id": "q-76",
+      "solution_id": "s-76",
+      "name": "Get total coupons used per tournament",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 77,
+      "question_id": "q-77",
+      "solution_id": "s-77",
+      "name": "Show tournaments where coupons exceeded usage limits",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 78,
+      "question_id": "q-78",
+      "solution_id": "s-78",
+      "name": "Find players who played in multiple tournaments",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 79,
+      "question_id": "q-79",
+      "solution_id": "s-79",
+      "name": "List events that belong to merged events",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 80,
+      "question_id": "q-80",
+      "solution_id": "s-80",
+      "name": "Count matches per bracket type",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 81,
+      "question_id": "q-81",
+      "solution_id": "s-81",
+      "name": "Find matches with missing sides",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 82,
+      "question_id": "q-82",
+      "solution_id": "s-82",
+      "name": "Show users who have both PLAYER and VOLUNTEER roles",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 83,
+      "question_id": "q-83",
+      "solution_id": "s-83",
+      "name": "List pods handling multiple events",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 84,
+      "question_id": "q-84",
+      "solution_id": "s-84",
+      "name": "Find court desks handling more than 5 courts",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 85,
+      "question_id": "q-85",
+      "solution_id": "s-85",
+      "name": "Get tournaments with incomplete sanctioning process",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 86,
+      "question_id": "q-86",
+      "solution_id": "s-86",
+      "name": "Show matches that originated from group ranking",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 87,
+      "question_id": "q-87",
+      "solution_id": "s-87",
+      "name": "Find players who reached finals but did not win",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 88,
+      "question_id": "q-88",
+      "solution_id": "s-88",
+      "name": "List tournaments with more than 3 event groups",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 89,
+      "question_id": "q-89",
+      "solution_id": "s-89",
+      "name": "Count registrations per day",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 90,
+      "question_id": "q-90",
+      "solution_id": "s-90",
+      "name": "Show users with highest total payments",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 91,
+      "question_id": "q-91",
+      "solution_id": "s-91",
+      "name": "Find events where teams < minParticipants",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 92,
+      "question_id": "q-92",
+      "solution_id": "s-92",
+      "name": "List matches with conflicting scheduling",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 93,
+      "question_id": "q-93",
+      "solution_id": "s-93",
+      "name": "Find courts used by multiple court desks",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 94,
+      "question_id": "q-94",
+      "solution_id": "s-94",
+      "name": "Show players who played both singles and doubles",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 95,
+      "question_id": "q-95",
+      "solution_id": "s-95",
+      "name": "Find duplicate team combinations across events",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 96,
+      "question_id": "q-96",
+      "solution_id": "s-96",
+      "name": "Show tournaments where payments < expected fees",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 97,
+      "question_id": "q-97",
+      "solution_id": "s-97",
+      "name": "Find events with unfilled pods",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "joins"
+    },
+    {
+      "id": 98,
+      "question_id": "q-98",
+      "solution_id": "s-98",
+      "name": "List court desks with no matches assigned",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "unions"
+    },
+    {
+      "id": 99,
+      "question_id": "q-99",
+      "solution_id": "s-99",
+      "name": "Show tournaments with more than one sanctioning body",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "subqueries"
+    },
+    {
+      "id": 100,
+      "question_id": "q-100",
+      "solution_id": "s-100",
+      "name": "Count number of matches per venue",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "medium",
+      "topic": "all"
+    },
+    {
+      "id": 101,
+      "question_id": "q-101",
+      "solution_id": "s-101",
+      "name": "Rank players within each group by wins and point difference",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 102,
+      "question_id": "q-102",
+      "solution_id": "s-102",
+      "name": "Generate leaderboard per event",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 103,
+      "question_id": "q-103",
+      "solution_id": "s-103",
+      "name": "Calculate win percentage per player",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 104,
+      "question_id": "q-104",
+      "solution_id": "s-104",
+      "name": "Find longest winning streak per player",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 105,
+      "question_id": "q-105",
+      "solution_id": "s-105",
+      "name": "Rank teams within each bracket",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 106,
+      "question_id": "q-106",
+      "solution_id": "s-106",
+      "name": "Detect orphaned logical records (no FK violation)",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 107,
+      "question_id": "q-107",
+      "solution_id": "s-107",
+      "name": "Find tournaments where expected revenue ≠ actual revenue",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 108,
+      "question_id": "q-108",
+      "solution_id": "s-108",
+      "name": "Identify overutilized courts using match count percentiles",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 109,
+      "question_id": "q-109",
+      "solution_id": "s-109",
+      "name": "Find players who never lost a match",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 110,
+      "question_id": "q-110",
+      "solution_id": "s-110",
+      "name": "Generate rolling registrations per day",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 111,
+      "question_id": "q-111",
+      "solution_id": "s-111",
+      "name": "Rank tournaments by popularity (registrations)",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 112,
+      "question_id": "q-112",
+      "solution_id": "s-112",
+      "name": "Find events with uneven group distributions",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 113,
+      "question_id": "q-113",
+      "solution_id": "s-113",
+      "name": "Detect scheduling conflicts across courts",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 114,
+      "question_id": "q-114",
+      "solution_id": "s-114",
+      "name": "Find matches where source dependencies are incomplete",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 115,
+      "question_id": "q-115",
+      "solution_id": "s-115",
+      "name": "Compute average matches per pod",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 116,
+      "question_id": "q-116",
+      "solution_id": "s-116",
+      "name": "Rank court desks by workload",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 117,
+      "question_id": "q-117",
+      "solution_id": "s-117",
+      "name": "Find tournaments where finals happened before pools ended",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 118,
+      "question_id": "q-118",
+      "solution_id": "s-118",
+      "name": "Detect invalid bracket progressions",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 119,
+      "question_id": "q-119",
+      "solution_id": "s-119",
+      "name": "Rank players globally by total wins",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 120,
+      "question_id": "q-120",
+      "solution_id": "s-120",
+      "name": "Identify matches affected by walkovers",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 121,
+      "question_id": "q-121",
+      "solution_id": "s-121",
+      "name": "Find pods assigned but never used",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 122,
+      "question_id": "q-122",
+      "solution_id": "s-122",
+      "name": "Find events with skipped seeding numbers",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 123,
+      "question_id": "q-123",
+      "solution_id": "s-123",
+      "name": "Detect duplicate sanctioning requests",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 124,
+      "question_id": "q-124",
+      "solution_id": "s-124",
+      "name": "Compute tournament completion percentage",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 125,
+      "question_id": "q-125",
+      "solution_id": "s-125",
+      "name": "Identify players eliminated but still advancing",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 126,
+      "question_id": "q-126",
+      "solution_id": "s-126",
+      "name": "Find courts with longest idle gaps",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 127,
+      "question_id": "q-127",
+      "solution_id": "s-127",
+      "name": "Rank users by revenue generated",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 128,
+      "question_id": "q-128",
+      "solution_id": "s-128",
+      "name": "Identify tournaments with overlapping events",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 129,
+      "question_id": "q-129",
+      "solution_id": "s-129",
+      "name": "Find matches whose group standings are inconsistent",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 130,
+      "question_id": "q-130",
+      "solution_id": "s-130",
+      "name": "Generate bracket health report",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 131,
+      "question_id": "q-131",
+      "solution_id": "s-131",
+      "name": "Find players who switched teams mid-tournament",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 132,
+      "question_id": "q-132",
+      "solution_id": "s-132",
+      "name": "Detect unfair seeding patterns",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 133,
+      "question_id": "q-133",
+      "solution_id": "s-133",
+      "name": "Rank events by competitiveness (avg point diff)",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 134,
+      "question_id": "q-134",
+      "solution_id": "s-134",
+      "name": "Find tournaments where volunteers outnumber players",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 135,
+      "question_id": "q-135",
+      "solution_id": "s-135",
+      "name": "Generate performance heatmap per court",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 136,
+      "question_id": "q-136",
+      "solution_id": "s-136",
+      "name": "Identify events with abnormal dropout rates",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 137,
+      "question_id": "q-137",
+      "solution_id": "s-137",
+      "name": "Detect mismatched match sources",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 138,
+      "question_id": "q-138",
+      "solution_id": "s-138",
+      "name": "Rank sanctioning bodies by tournament count",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 139,
+      "question_id": "q-139",
+      "solution_id": "s-139",
+      "name": "Find matches violating bracket rules",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 140,
+      "question_id": "q-140",
+      "solution_id": "s-140",
+      "name": "Identify players with maximum finals appearances",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 141,
+      "question_id": "q-141",
+      "solution_id": "s-141",
+      "name": "Find pods serving cross-venue courts (invalid)",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 142,
+      "question_id": "q-142",
+      "solution_id": "s-142",
+      "name": "Generate court utilization trend",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 143,
+      "question_id": "q-143",
+      "solution_id": "s-143",
+      "name": "Find tournaments with incomplete print jobs",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 144,
+      "question_id": "q-144",
+      "solution_id": "s-144",
+      "name": "Rank users by activity score",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 145,
+      "question_id": "q-145",
+      "solution_id": "s-145",
+      "name": "Detect payment mismatches",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 146,
+      "question_id": "q-146",
+      "solution_id": "s-146",
+      "name": "Identify abandoned tournaments",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    },
+    {
+      "id": 147,
+      "question_id": "q-147",
+      "solution_id": "s-147",
+      "name": "Find events with incorrect advancement rules",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "subqueries"
+    },
+    {
+      "id": 148,
+      "question_id": "q-148",
+      "solution_id": "s-148",
+      "name": "Compute fairness index per bracket",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "all"
+    },
+    {
+      "id": 149,
+      "question_id": "q-149",
+      "solution_id": "s-149",
+      "name": "Generate full tournament leaderboard",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "joins"
+    },
+    {
+      "id": 150,
+      "question_id": "q-150",
+      "solution_id": "s-150",
+      "name": "Detect systemic scheduling bottlenecks",
+      "description": "",
+      "accuracy": null,
+      "difficulty": "hard",
+      "topic": "unions"
+    }
+  ],
+  "topics": ["joins","unions","subqueries","all"]
+}

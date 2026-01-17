@@ -1,0 +1,127 @@
+{
+    "answers": [
+        {
+            "id": "a-1",
+            "question_id": 1,
+            "queries": [
+                "SELECT id, email, created_at FROM users;",
+                "SELECT id, email, created_at FROM users ORDER BY id;"
+            ]
+        },
+        {
+            "id": "a-2",
+            "question_id": 2,
+            "queries": [
+                "SELECT * FROM tournaments WHERE is_published = true AND is_archived = false;",
+                "SELECT * FROM tournaments WHERE is_published = 1 AND is_archived = 0;",
+                "SELECT id, name, start_date FROM tournaments WHERE is_published AND NOT is_archived;"
+            ]
+        },
+        {
+            "id": "a-3",
+            "question_id": 3,
+            "queries": [
+                "SELECT * FROM events WHERE tournament_id = ?;",
+                "SELECT e.* FROM events e WHERE e.tournament_id = @tournament_id;"
+            ]
+        },
+        {
+            "id": "a-4",
+            "question_id": 4,
+            "queries": [
+                "SELECT * FROM teams WHERE event_id = ?;",
+                "SELECT t.id, t.name, t.player1_id, t.player2_id FROM teams t WHERE t.event_id = @event_id;"
+            ]
+        },
+        {
+            "id": "a-5",
+            "question_id": 5,
+            "queries": [
+                "SELECT c.* FROM courts c WHERE c.venue_id = ?;",
+                "SELECT c.id, c.name, c.court_type FROM courts c INNER JOIN venues v ON c.venue_id = v.id WHERE v.id = @venue_id;"
+            ]
+        },
+        {
+            "id": "a-6",
+            "question_id": 6,
+            "queries": [
+                "SELECT COUNT(*) FROM users;",
+                "SELECT COUNT(id) AS total_users FROM users;",
+                "SELECT COUNT(1) FROM users;"
+            ]
+        },
+        {
+            "id": "a-7",
+            "question_id": 7,
+            "queries": [
+                "SELECT r.event_id, AVG(p.dupr_rating) AS avg_rating FROM registrations r JOIN players p ON r.player_id = p.id GROUP BY r.event_id;",
+                "SELECT event_id, ROUND(AVG(dupr_rating), 2) AS avg_rating FROM registrations r INNER JOIN players p ON r.player_id = p.id GROUP BY event_id ORDER BY avg_rating DESC;"
+            ]
+        },
+        {
+            "id": "a-8",
+            "question_id": 8,
+            "queries": [
+                "SELECT t.id AS tournament_id, t.name AS tournament_name, SUM(p.amount) AS total_revenue FROM tournaments t JOIN registrations r ON r.tournament_id = t.id JOIN payments p ON p.registration_id = r.id WHERE p.status = 'completed' GROUP BY t.id, t.name;",
+                "SELECT t.id, t.name, COALESCE(SUM(p.amount), 0) AS total_revenue FROM tournaments t LEFT JOIN registrations r ON r.tournament_id = t.id LEFT JOIN payments p ON p.registration_id = r.id AND p.status = 'completed' GROUP BY t.id, t.name;"
+            ]
+        },
+        {
+            "id": "a-9",
+            "question_id": 9,
+            "queries": [
+                "SELECT player_id, COUNT(*) AS match_count FROM (SELECT t.player1_id AS player_id FROM matches m JOIN teams t ON m.team1_id = t.id OR m.team2_id = t.id UNION ALL SELECT t.player2_id AS player_id FROM matches m JOIN teams t ON m.team1_id = t.id OR m.team2_id = t.id) AS player_matches GROUP BY player_id HAVING COUNT(*) > 5;",
+                "WITH player_matches AS (SELECT player_id, COUNT(*) as match_count FROM match_participants GROUP BY player_id) SELECT * FROM player_matches WHERE match_count > 5;"
+            ]
+        },
+        {
+            "id": "a-10",
+            "question_id": 10,
+            "queries": [
+                "SELECT tournament_id, player_id, wins, RANK() OVER (PARTITION BY tournament_id ORDER BY wins DESC) AS player_rank FROM (SELECT t.id AS tournament_id, p.id AS player_id, COUNT(m.winner_team_id) AS wins FROM tournaments t JOIN matches m ON m.tournament_id = t.id JOIN teams tm ON tm.id = m.winner_team_id JOIN players p ON p.id IN (tm.player1_id, tm.player2_id) GROUP BY t.id, p.id) AS win_counts;",
+                "WITH win_counts AS (SELECT e.tournament_id, p.id AS player_id, COUNT(*) AS wins FROM matches m JOIN teams t ON m.winner_team_id = t.id JOIN players p ON p.id = t.player1_id OR p.id = t.player2_id JOIN events e ON m.event_id = e.id GROUP BY e.tournament_id, p.id) SELECT *, DENSE_RANK() OVER (PARTITION BY tournament_id ORDER BY wins DESC) AS rank FROM win_counts;"
+            ]
+        },
+        {
+            "id": "a-11",
+            "question_id": 11,
+            "queries": [
+                "SELECT department_id, employee_name, salary FROM (SELECT d.id AS department_id, e.name AS employee_name, e.salary, DENSE_RANK() OVER (PARTITION BY d.id ORDER BY e.salary DESC) AS salary_rank FROM employees e JOIN departments d ON e.department_id = d.id) ranked WHERE salary_rank <= 3;",
+                "WITH ranked_salaries AS (SELECT department_id, name, salary, DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk FROM employees) SELECT department_id, name, salary FROM ranked_salaries WHERE rnk <= 3 ORDER BY department_id, salary DESC;"
+            ]
+        },
+        {
+            "id": "a-12",
+            "question_id": 12,
+            "queries": [
+                "WITH login_groups AS (SELECT user_id, login_date, login_date - INTERVAL ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) DAY AS grp FROM login_logs) SELECT user_id, MIN(login_date) AS start_date, MAX(login_date) AS end_date, COUNT(*) AS consecutive_days FROM login_groups GROUP BY user_id, grp HAVING COUNT(*) >= 3;",
+                "SELECT DISTINCT user_id FROM (SELECT user_id, login_date, login_date - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) * INTERVAL '1 day' AS grp FROM login_logs) t GROUP BY user_id, grp HAVING COUNT(*) >= 3;"
+            ]
+        },
+        {
+            "id": "a-13",
+            "question_id": 13,
+            "queries": [
+                "SELECT m.id AS match_id, t1.name AS team1_name, t2.name AS team2_name, m.score FROM matches m JOIN teams t1 ON m.team1_id = t1.id JOIN teams t2 ON m.team2_id = t2.id;",
+                "SELECT m.id, t1.name AS home_team, t2.name AS away_team, m.team1_score, m.team2_score FROM matches m INNER JOIN teams t1 ON m.team1_id = t1.id INNER JOIN teams t2 ON m.team2_id = t2.id ORDER BY m.scheduled_time;"
+            ]
+        },
+        {
+            "id": "a-14",
+            "question_id": 14,
+            "queries": [
+                "SELECT u.id, u.name FROM users u LEFT JOIN registrations r ON u.id = r.user_id WHERE r.id IS NULL;",
+                "SELECT u.id, u.name FROM users u WHERE NOT EXISTS (SELECT 1 FROM registrations r WHERE r.user_id = u.id);",
+                "SELECT id, name FROM users WHERE id NOT IN (SELECT DISTINCT user_id FROM registrations);"
+            ]
+        },
+        {
+            "id": "a-15",
+            "question_id": 15,
+            "queries": [
+                "SELECT user_id, created_at AS payment_date, amount, SUM(amount) OVER (PARTITION BY user_id ORDER BY created_at) AS running_total FROM payments WHERE status = 'completed';",
+                "SELECT user_id, payment_date, amount, SUM(amount) OVER (PARTITION BY user_id ORDER BY payment_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total FROM payments ORDER BY user_id, payment_date;"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "schema": {
+        "id": {
+            "type": "string",
+            "description": "Unique identifier for the answer (format: a-{number})",
+            "example": "a-1"
+        },
+        "question_id": {
+            "type": "number",
+            "description": "Reference to the question ID this answer belongs to",
+            "example": 1
+        },
+        "queries": {
+            "type": "array",
+            "description": "Array of valid SQL queries that solve the question. Multiple solutions are allowed since there can be different correct approaches.",
+            "items": {
+                "type": "string",
+                "description": "A valid SQL query string"
+            },
+            "example": [
+                "SELECT * FROM users;",
+                "SELECT id, name, email FROM users ORDER BY id;"
+            ]
+        }
+    },
+    "sample_answers": [
+        {
+            "id": "a-1",
+            "question_id": 1,
+            "queries": [
+                "SELECT id, email, created_at FROM users;",
+                "SELECT id, email, created_at FROM users ORDER BY id;"
+            ]
+        },
+        {
+            "id": "a-2",
+            "question_id": 2,
+            "queries": [
+                "SELECT * FROM tournaments WHERE is_published = true AND is_archived = false;"
+            ]
+        },
+        {
+            "id": "a-3",
+            "question_id": 3,
+            "queries": [
+                "SELECT * FROM events WHERE tournament_id = ?;"
+            ]
+        }
+    ],
+    "validation_rules": {
+        "query_must_be_valid_sql": true,
+        "multiple_solutions_allowed": true,
+        "case_insensitive_comparison": true,
+        "whitespace_normalized": true
+    }
+}

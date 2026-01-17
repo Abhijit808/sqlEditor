@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-primary: #256af4;
+    --color-background-light: #f5f6f8;
+    --color-background-dark: #101622;
+    --color-surface-dark: #1e2329;
+    --color-border-dark: #2c3545;
+    --color-success: #00b8a3;
+    --color-warning: #ffc01e;
+    --color-danger: #ff375f;
+    --font-display: 'Space Grotesk', sans-serif;
+}

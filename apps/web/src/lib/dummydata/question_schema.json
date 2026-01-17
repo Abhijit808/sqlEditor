@@ -1,0 +1,139 @@
+{
+    "questions": [
+        {
+            "id": 1,
+            "name": "List all users with id, email, and created_at",
+            "description": "Write a SQL query to retrieve the id, email, and created_at columns from the users table. Return all users in the database.",
+            "example": "Input: users table with columns (id, email, name, created_at)\nOutput: A result set with id, email, created_at for each user",
+            "tag": "easy",
+            "topic": "SELECT",
+            "answer_id": "a-1"
+        },
+        {
+            "id": 2,
+            "name": "Fetch all tournaments that are published and not archived",
+            "description": "Write a SQL query to get all tournaments where the is_published column is true and is_archived column is false.",
+            "example": "Input: tournaments table with columns (id, name, is_published, is_archived)\nOutput: All rows where is_published = true AND is_archived = false",
+            "tag": "easy",
+            "topic": "WHERE",
+            "answer_id": "a-2"
+        },
+        {
+            "id": 3,
+            "name": "Show all events belonging to a given tournament",
+            "description": "Write a SQL query to retrieve all events that belong to a specific tournament using the tournament_id foreign key.",
+            "example": "Input: events table with tournament_id = 5\nOutput: All events where tournament_id = 5",
+            "tag": "easy",
+            "topic": "WHERE",
+            "answer_id": "a-3"
+        },
+        {
+            "id": 4,
+            "name": "List all teams for a specific event",
+            "description": "Write a SQL query to get all teams registered for a specific event using event_id.",
+            "example": "Input: teams table, event_id = 10\nOutput: All teams where event_id = 10",
+            "tag": "easy",
+            "topic": "WHERE",
+            "answer_id": "a-4"
+        },
+        {
+            "id": 5,
+            "name": "Find all courts available in a given venue",
+            "description": "Write a SQL query to find all courts that belong to a specific venue by joining the courts and venues tables.",
+            "example": "Input: courts table with venue_id, venues table\nOutput: All courts for venue_id = 3",
+            "tag": "easy",
+            "topic": "JOIN",
+            "answer_id": "a-5"
+        },
+        {
+            "id": 6,
+            "name": "Count total number of users",
+            "description": "Write a SQL query to count the total number of users in the users table.",
+            "example": "Input: users table\nOutput: Single value representing the count of all users",
+            "tag": "easy",
+            "topic": "AGGREGATE",
+            "answer_id": "a-6"
+        },
+        {
+            "id": 7,
+            "name": "Find the average DUPR rating per event",
+            "description": "Write a SQL query to calculate the average DUPR rating of players in each event by joining players and registrations tables.",
+            "example": "Input: players table with dupr_rating, registrations table\nOutput: event_id, avg_rating for each event",
+            "tag": "medium",
+            "topic": "AGGREGATE",
+            "answer_id": "a-7"
+        },
+        {
+            "id": 8,
+            "name": "Get total revenue per tournament",
+            "description": "Write a SQL query to calculate the total payment amount for each tournament by joining tournaments, registrations, and payments tables.",
+            "example": "Input: tournaments, registrations, payments tables\nOutput: tournament_id, tournament_name, total_revenue",
+            "tag": "medium",
+            "topic": "JOIN",
+            "answer_id": "a-8"
+        },
+        {
+            "id": 9,
+            "name": "Find players who played more than 5 matches",
+            "description": "Write a SQL query to find all players who have participated in more than 5 matches using GROUP BY and HAVING.",
+            "example": "Input: matches table with team1_id, team2_id, teams table\nOutput: player_id, match_count where match_count > 5",
+            "tag": "medium",
+            "topic": "AGGREGATE",
+            "answer_id": "a-9"
+        },
+        {
+            "id": 10,
+            "name": "Rank players by wins in each tournament",
+            "description": "Write a SQL query using window functions to rank players by their number of wins within each tournament.",
+            "example": "Input: matches table with winner_team_id\nOutput: tournament_id, player_id, wins, rank",
+            "tag": "hard",
+            "topic": "WINDOW",
+            "answer_id": "a-10"
+        },
+        {
+            "id": 11,
+            "name": "Find the top 3 earners in each department",
+            "description": "Write a SQL query using DENSE_RANK() to find employees who earn in the top 3 salaries within each department.",
+            "example": "Input: employees table with department_id, salary\nOutput: department_id, employee_name, salary where salary_rank <= 3",
+            "tag": "hard",
+            "topic": "WINDOW",
+            "answer_id": "a-11"
+        },
+        {
+            "id": 12,
+            "name": "Find consecutive login days for each user",
+            "description": "Write a SQL query to identify users who have logged in for 3 or more consecutive days using window functions and date arithmetic.",
+            "example": "Input: login_logs table with user_id, login_date\nOutput: user_id, consecutive_days",
+            "tag": "hard",
+            "topic": "WINDOW",
+            "answer_id": "a-12"
+        },
+        {
+            "id": 13,
+            "name": "Get all matches with their team names",
+            "description": "Write a SQL query to retrieve all matches and display the team names for both team1 and team2 by joining the matches and teams tables twice.",
+            "example": "Input: matches table, teams table\nOutput: match_id, team1_name, team2_name, score",
+            "tag": "medium",
+            "topic": "JOIN",
+            "answer_id": "a-13"
+        },
+        {
+            "id": 14,
+            "name": "Find users who never registered for any tournament",
+            "description": "Write a SQL query to find all users who have never registered for any tournament using a LEFT JOIN or NOT EXISTS.",
+            "example": "Input: users table, registrations table\nOutput: user_id, user_name of users with no registrations",
+            "tag": "medium",
+            "topic": "JOIN",
+            "answer_id": "a-14"
+        },
+        {
+            "id": 15,
+            "name": "Calculate running total of payments per user",
+            "description": "Write a SQL query using SUM() with OVER() to calculate the running total of payments for each user ordered by payment date.",
+            "example": "Input: payments table with user_id, amount, created_at\nOutput: user_id, payment_date, amount, running_total",
+            "tag": "hard",
+            "topic": "WINDOW",
+            "answer_id": "a-15"
+        }
+    ]
+}

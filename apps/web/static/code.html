@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SQL Coding Platform Homepage</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#256af4",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1e2329",
+                        "border-dark": "#2c3545",
+                        "success": "#00b8a3",
+                        "warning": "#ffc01e",
+                        "danger": "#ff375f",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.375rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm">
+<div class="px-4 lg:px-8 h-16 flex items-center justify-between max-w-[1400px] mx-auto">
+<div class="flex items-center gap-8">
+<!-- Logo -->
+<a class="flex items-center gap-3 hover:opacity-80 transition-opacity" href="#">
+<div class="size-8 bg-gradient-to-br from-primary to-blue-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</div>
+<span class="text-xl font-bold tracking-tight hidden sm:block">QueryMaster</span>
+</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors" href="#">Problems</a>
+<a class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors" href="#">Contest</a>
+<a class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors" href="#">Discuss</a>
+<a class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+                        Playground
+                    </a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search -->
+<div class="hidden lg:flex items-center relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 text-gray-400 text-[20px] group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-gray-100 dark:bg-background-dark border-transparent focus:border-primary focus:ring-0 rounded-lg py-2 pl-10 pr-4 text-sm transition-all text-slate-900 dark:text-white placeholder-gray-500" placeholder="Search questions..." type="text"/>
+<div class="absolute right-3 flex items-center pointer-events-none">
+<span class="text-xs text-gray-500 border border-gray-600 rounded px-1.5 py-0.5">⌘K</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex items-center gap-2 h-9 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white text-sm font-bold rounded-lg shadow-lg shadow-orange-500/20 transition-all transform hover:scale-105">
+<span class="material-symbols-outlined text-[18px]">diamond</span>
+<span>Premium</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500 dark:text-gray-400 relative">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-2 right-2.5 size-2 bg-danger rounded-full border-2 border-white dark:border-surface-dark"></span>
+</button>
+<button class="size-9 rounded-full overflow-hidden border-2 border-transparent hover:border-primary transition-colors">
+<img alt="User avatar profile picture" class="size-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAw3KCJV2vSlK_VQLwFRJkJ3Tispoz_ACC0SpJkOLJU-kNDJyJhnt0m7_-QlG6dsBHn69ipSh9CZQeHJEGmosL11WxjWRW5rFoNEVXmE5eS2anYVgFYA5YXxvKQAi2X7bWsdsoVx66QTC1co1Vi-6rsOkBlFaM83sgxwkpNLVFmHTZRckgqUvzZDFX3yMiS0zH06GCXO1Y15hJ-MvroI9vvbu_7bmbOl3InXXySi62EAcJvlhYbRvcWW5_htWIN-3-JtNSGHcyf_4"/>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex flex-col min-h-screen pb-20">
+<div class="w-full max-w-[1400px] mx-auto px-4 lg:px-8 py-8 flex flex-col gap-8">
+<!-- Hero / Daily Challenge -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Main Hero Card -->
+<div class="lg:col-span-8 rounded-xl bg-surface-dark border border-border-dark overflow-hidden relative group">
+<!-- Background decoration -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent pointer-events-none"></div>
+<div class="absolute right-0 top-0 bottom-0 w-1/3 bg-[url('https://placeholder.pics/svg/300/1e2329/2c3545/code')] bg-cover opacity-10 mix-blend-overlay" data-alt="Abstract code syntax pattern"></div>
+<div class="p-8 relative z-10 flex flex-col justify-between h-full min-h-[280px]">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-primary/20">Daily Challenge</span>
+<span class="flex items-center gap-1 text-gray-400 text-sm">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+                                    Nov 14, 2023
+                                </span>
+</div>
+<h1 class="text-3xl md:text-4xl font-bold mb-3 leading-tight">Department Top Three Salaries</h1>
+<p class="text-gray-400 max-w-xl text-lg mb-6">Write a solution to find the employees who are high earners in each of the departments.</p>
+<div class="flex flex-wrap gap-3 mb-8">
+<span class="px-2.5 py-1 rounded-md bg-warning/10 text-warning text-xs font-medium border border-warning/20">Medium</span>
+<span class="px-2.5 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium border border-gray-700">Window Functions</span>
+<span class="px-2.5 py-1 rounded-md bg-gray-800 text-gray-300 text-xs font-medium border border-gray-700">Joins</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary hover:bg-blue-600 text-white px-6 py-2.5 rounded-lg font-bold shadow-lg shadow-primary/25 transition-all flex items-center gap-2 group/btn">
+<span>Solve Problem</span>
+<span class="material-symbols-outlined text-[18px] group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="bg-transparent hover:bg-white/5 text-white border border-border-dark px-4 py-2.5 rounded-lg font-medium transition-colors">
+                                View Discussion
+                            </button>
+</div>
+</div>
+</div>
+<!-- Right Side Widgets -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Progress Widget -->
+<div class="flex-1 bg-surface-dark border border-border-dark rounded-xl p-6 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">Session Progress</h3>
+<div class="size-8 rounded-lg bg-gray-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div class="flex items-end gap-2 mb-2">
+<span class="text-4xl font-bold">12</span>
+<span class="text-gray-500 mb-1.5">/ 50 Problems</span>
+</div>
+<div class="w-full bg-gray-800 rounded-full h-2 mb-4">
+<div class="bg-success h-2 rounded-full" style="width: 24%"></div>
+</div>
+<p class="text-sm text-gray-400">You're in the top <span class="text-white font-bold">15%</span> of users this week!</p>
+</div>
+<!-- Trending Companies Widget -->
+<div class="flex-1 bg-surface-dark border border-border-dark rounded-xl p-6 flex flex-col justify-center">
+<h3 class="font-bold text-lg mb-4">Trending Companies</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-sm hover:border-gray-500 cursor-pointer transition-colors">Google (42)</span>
+<span class="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-sm hover:border-gray-500 cursor-pointer transition-colors">Amazon (38)</span>
+<span class="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-sm hover:border-gray-500 cursor-pointer transition-colors">Meta (25)</span>
+<span class="px-3 py-1.5 rounded-lg bg-gray-800 border border-gray-700 text-sm hover:border-gray-500 cursor-pointer transition-colors">Uber (12)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Study Plans Carousel -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">school</span>
+                        Study Plans
+                    </h2>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Plan 1 -->
+<a class="group block relative bg-surface-dark border border-border-dark rounded-xl overflow-hidden hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5" href="#">
+<div class="h-32 w-full bg-cover bg-center" data-alt="Blue gradient background with text SQL 50" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBoCZoFHomMpcH9GC6KFhKpoy1dGPpSyKf-FRey0Mut7xr7H7dk-wJESHbWIvW48_9EMiP8Gc1fsnix0MxKVujDPmtZezsQPB-EImc5oKeCEuHpcd8H_1MIIwVTXwcLfe-O5qVWqgMIaohVKB6rw5ARka534n2fucrUXGMNbP0Aumw5EuvvJNtyBNVtS3SzatD_-iwoB1dugyaFazWaLax1CDV-FVI0ztq7ArVTlbudvmDFViZ1D82aPHVekIunuykGna5SGepH7E');"></div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">SQL 50</h3>
+<p class="text-gray-400 text-sm mb-4">Crack the top 50 SQL interview questions.</p>
+<div class="flex items-center gap-2 text-xs text-gray-500">
+<span class="material-symbols-outlined text-[16px]">list_alt</span>
+                                50 Questions
+                            </div>
+</div>
+</a>
+<!-- Plan 2 -->
+<a class="group block relative bg-surface-dark border border-border-dark rounded-xl overflow-hidden hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5" href="#">
+<div class="h-32 w-full bg-cover bg-center" data-alt="Green gradient background with text Advanced Pandas" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOTUZHZkFX19P13z0rril2d2Ma7RgvKYgYmOPPQRta_5td2CNY25XZ7bPYbm-plG6IuIumGdZY606Tnn2ZBVmqrfxKvIVSD_qpiNcfnR21KaYdWMRRlx2OcQBNUr51zrzgGp4cG_jGZenW37FyDaPF2N72HFDc11zeFY4veRw0hXTMs2xSPtqaggAf92O2WBlBH9kYiTeE33KGOLBBBiWgMq5a-U3JuWcogS2KSbQVH-tJ1qRyb2HzRqsLwLrzNX5adSDSPGrWDYc');"></div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Advanced Pandas</h3>
+<p class="text-gray-400 text-sm mb-4">Master data manipulation with Python.</p>
+<div class="flex items-center gap-2 text-xs text-gray-500">
+<span class="material-symbols-outlined text-[16px]">list_alt</span>
+                                30 Questions
+                            </div>
+</div>
+</a>
+<!-- Plan 3 -->
+<a class="group block relative bg-surface-dark border border-border-dark rounded-xl overflow-hidden hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5" href="#">
+<div class="h-32 w-full bg-cover bg-center" data-alt="Pink gradient background with text Database Design" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB99xfgWN_CLqLakE9Rntc3Vw0T_2NTTiX_iFMdH2gQ-urFDcESovg0ei6BhitMqkmlFUM1mwNTNhzHloVrkeVmGOxb68KuqmTU4fKSjb1dhb35BCo_zAyKXDHdpVkzP1T6mcQK_jVae8ElDhwLGnGXo4QPRmp0zFSaRNLL2oblVddyblZpmb8RTFKBW-0AUakKtwz1JDLPiyJ5dTI9-FAV1yaSh7YrT5vAGKDfNNrL7gc2hrGDOu-FcHyjSHJ5UYhrlypHRu1LnRQ');"></div>
+<div class="p-4">
+<h3 class="font-bold text-lg mb-1 group-hover:text-primary transition-colors">Database Design</h3>
+<p class="text-gray-400 text-sm mb-4">Learn normalization and indexing strategies.</p>
+<div class="flex items-center gap-2 text-xs text-gray-500">
+<span class="material-symbols-outlined text-[16px]">list_alt</span>
+                                25 Questions
+                            </div>
+</div>
+</a>
+</div>
+</section>
+<!-- Main Content Grid: Problems Table + Sidebar -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-4">
+<!-- Left: Problems Table -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex gap-4">
+<h2 class="text-xl font-bold">Recent Problems</h2>
+<div class="flex bg-surface-dark rounded-lg p-1 border border-border-dark">
+<button class="px-3 py-1 text-xs font-bold rounded bg-primary text-white">All</button>
+<button class="px-3 py-1 text-xs font-bold rounded text-gray-400 hover:text-white">Hard</button>
+<button class="px-3 py-1 text-xs font-bold rounded text-gray-400 hover:text-white">Medium</button>
+<button class="px-3 py-1 text-xs font-bold rounded text-gray-400 hover:text-white">Easy</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-dark border border-border-dark rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-dark bg-gray-800/50 text-xs uppercase text-gray-400 font-semibold tracking-wider">
+<th class="px-6 py-4 w-12 text-center">Status</th>
+<th class="px-6 py-4">Title</th>
+<th class="px-6 py-4 w-32">Acceptance</th>
+<th class="px-6 py-4 w-32">Difficulty</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-success text-[20px]">check_circle</span>
+</td>
+<td class="px-6 py-4 font-medium text-white group-hover:text-primary transition-colors">
+                                            1757. Recyclable and Low Fat Products
+                                        </td>
+<td class="px-6 py-4 text-gray-400">92.4%</td>
+<td class="px-6 py-4 text-success font-medium">Easy</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-gray-600 text-[20px]">radio_button_unchecked</span>
+</td>
+<td class="px-6 py-4 font-medium text-white group-hover:text-primary transition-colors">
+                                            584. Find Customer Referee
+                                        </td>
+<td class="px-6 py-4 text-gray-400">71.2%</td>
+<td class="px-6 py-4 text-success font-medium">Easy</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-gray-600 text-[20px]">radio_button_unchecked</span>
+</td>
+<td class="px-6 py-4 font-medium text-white group-hover:text-primary transition-colors">
+                                            570. Managers with at Least 5 Direct Reports
+                                        </td>
+<td class="px-6 py-4 text-gray-400">45.8%</td>
+<td class="px-6 py-4 text-warning font-medium">Medium</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-success text-[20px]">check_circle</span>
+</td>
+<td class="px-6 py-4 font-medium text-white group-hover:text-primary transition-colors">
+                                            197. Rising Temperature
+                                        </td>
+<td class="px-6 py-4 text-gray-400">48.1%</td>
+<td class="px-6 py-4 text-success font-medium">Easy</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-gray-600 text-[20px]">radio_button_unchecked</span>
+</td>
+<td class="px-6 py-4 font-medium text-white group-hover:text-primary transition-colors">
+                                            601. Human Traffic of Stadium
+                                        </td>
+<td class="px-6 py-4 text-gray-400">38.5%</td>
+<td class="px-6 py-4 text-danger font-medium">Hard</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-white/5 transition-colors group cursor-pointer">
+<td class="px-6 py-4 text-center">
+<span class="material-symbols-outlined text-gray-600 text-[20px]">radio_button_unchecked</span>
+</td>
+<td class="px-6 py-4 font-medium text-white group-hover:text-primary transition-colors">
+                                            1661. Average Time of Process per Machine
+                                        </td>
+<td class="px-6 py-4 text-gray-400">62.3%</td>
+<td class="px-6 py-4 text-success font-medium">Easy</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-border-dark flex justify-center">
+<button class="text-sm font-medium text-gray-400 hover:text-white flex items-center gap-1 transition-colors">
+                                Show more
+                                <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right: Additional Sidebar Widgets -->
+<div class="flex flex-col gap-6">
+<!-- Weekly Contest -->
+<div class="bg-gradient-to-br from-indigo-900 to-surface-dark border border-border-dark rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-9xl text-white">trophy</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-2 text-indigo-300 font-bold uppercase text-xs tracking-wider">
+<span class="size-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                                Upcoming
+                            </div>
+<h3 class="text-xl font-bold text-white mb-2">Weekly Contest 375</h3>
+<p class="text-indigo-200 text-sm mb-6">Compete with global SQL experts and boost your rating.</p>
+<div class="flex gap-2 mb-6">
+<div class="bg-black/30 rounded px-2 py-1 text-center min-w-[3rem]">
+<span class="block text-lg font-bold">02</span>
+<span class="block text-[10px] text-gray-400 uppercase">Days</span>
+</div>
+<div class="bg-black/30 rounded px-2 py-1 text-center min-w-[3rem]">
+<span class="block text-lg font-bold">14</span>
+<span class="block text-[10px] text-gray-400 uppercase">Hrs</span>
+</div>
+<div class="bg-black/30 rounded px-2 py-1 text-center min-w-[3rem]">
+<span class="block text-lg font-bold">32</span>
+<span class="block text-[10px] text-gray-400 uppercase">Min</span>
+</div>
+</div>
+<button class="w-full bg-white text-indigo-900 font-bold py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                Register Now
+                            </button>
+</div>
+</div>
+<!-- Community Discuss -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-6">
+<h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">forum</span>
+                            Top Discussions
+                        </h3>
+<div class="flex flex-col gap-4">
+<a class="block group" href="#">
+<h4 class="text-sm font-medium mb-1 group-hover:text-primary transition-colors line-clamp-1">Optimizing Self Joins for massive datasets?</h4>
+<div class="flex items-center gap-3 text-xs text-gray-500">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">thumb_up</span> 420</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 2.1k</span>
+</div>
+</a>
+<div class="h-px bg-border-dark"></div>
+<a class="block group" href="#">
+<h4 class="text-sm font-medium mb-1 group-hover:text-primary transition-colors line-clamp-1">Amazon SDE II SQL Interview Experience</h4>
+<div class="flex items-center gap-3 text-xs text-gray-500">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">thumb_up</span> 185</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 1.5k</span>
+</div>
+</a>
+<div class="h-px bg-border-dark"></div>
+<a class="block group" href="#">
+<h4 class="text-sm font-medium mb-1 group-hover:text-primary transition-colors line-clamp-1">Difference between RANK, DENSE_RANK and ROW_NUMBER</h4>
+<div class="flex items-center gap-3 text-xs text-gray-500">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">thumb_up</span> 892</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 5k</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

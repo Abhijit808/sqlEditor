@@ -1,0 +1,444 @@
+{
+  "enums": {
+    "bracket_type": [
+      "single_elim",
+      "double_elim",
+      "round_robin",
+      "group_stage",
+      "round_robin_playoff",
+      "double_round_robin_playoff",
+      "swiss",
+      "custom"
+    ],
+    "stage_type": [
+      "pools",
+      "winners",
+      "losers",
+      "finals",
+      "bronze",
+      "placement"
+    ],
+    "match_status": [
+      "pending",
+      "scheduled",
+      "in_progress",
+      "completed",
+      "canceled",
+      "walkover",
+      "bye_awarded",
+      "withdrawn",
+      "retired",
+      "forfeited"
+    ],
+    "side_enum": ["A", "B"],
+    "source_type": ["SEED", "MATCH", "GROUP_RANK", "STAGE2SEED"],
+    "source_outcome": ["WINNER", "LOSER", "SIDE_A", "SIDE_B"],
+    "advancement_type": ["top_n", "top_percentage", "all", "wildcard"],
+    "advancement_criteria": [
+      "wins",
+      "point_differential",
+      "head_to_head",
+      "best_record"
+    ],
+    "user_role_enum": [
+      "system_admin",
+      "tournament_director",
+      "club_owner",
+      "player",
+      "volunteer",
+      "sanctioning_body_admin"
+    ],
+    "sanctioning_status": ["PENDING", "APPROVED", "REJECTED", "COMPLETED"],
+    "partner_invitation_status": [
+      "PENDING",
+      "ACCEPTED",
+      "DECLINED",
+      "CANCELLED",
+      "EXPIRED",
+      "PENDING_SIGNUP"
+    ],
+    "registration_status": [
+      "pending",
+      "registered",
+      "confirmed",
+      "waiting_list",
+      "main_queue",
+      "cancelled"
+    ],
+    "bracket_status": [
+      "not_started",
+      "seeded",
+      "published",
+      "draw_completed",
+      "bracket_completed"
+    ],
+    "discount_type": ["percentage", "fixed_amount"],
+    "print_job_status": ["pending", "printed", "failed"],
+    "print_agent_status": ["online", "offline", "error"]
+  },
+
+  "tables": {
+    "users": {
+      "id": "TEXT PK",
+      "email": "TEXT UNIQUE NOT NULL",
+      "username": "TEXT UNIQUE NOT NULL",
+      "first_name": "TEXT NOT NULL",
+      "last_name": "TEXT NOT NULL",
+      "phone": "TEXT",
+      "supabase_id": "TEXT UNIQUE",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "user_profiles": {
+      "id": "TEXT PK",
+      "user_id": "TEXT FK -> users.id",
+      "is_self": "BOOLEAN DEFAULT false",
+      "first_name": "TEXT NOT NULL",
+      "last_name": "TEXT NOT NULL",
+      "age": "INT",
+      "skill_level": "FLOAT",
+      "self_rating": "FLOAT",
+      "dupr_rating": "FLOAT",
+      "gender": "TEXT",
+      "bio": "TEXT",
+      "profile_image": "TEXT",
+      "emergency_contact": "TEXT",
+      "emergency_phone": "TEXT",
+      "date_of_birth": "DATE",
+      "playing_hand": "TEXT",
+      "playing_style": "TEXT",
+      "preferred_position": "TEXT",
+      "location": "TEXT",
+      "membership": "JSONB",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "user_roles": {
+      "id": "TEXT PK",
+      "user_id": "TEXT FK -> users.id",
+      "role": "user_role_enum"
+    },
+
+    "tournaments": {
+      "id": "TEXT PK",
+      "slug": "TEXT UNIQUE NOT NULL",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()",
+      "created_by": "TEXT FK -> users.id",
+      "updated_by": "TEXT FK -> users.id",
+      "club_id": "TEXT",
+      "publish": "BOOLEAN NOT NULL",
+      "archive": "BOOLEAN NOT NULL",
+      "soft_delete": "BOOLEAN",
+      "allow_multiple_coupons": "BOOLEAN DEFAULT false",
+      "max_coupons": "INT",
+      "tournament_setting": "JSONB DEFAULT {}"
+    },
+
+    "tournament_details": {
+      "id": "TEXT PK",
+      "tournament_id": "TEXT UNIQUE FK -> tournaments.id",
+      "name": "TEXT NOT NULL",
+      "start_date": "TIMESTAMP NOT NULL",
+      "end_date": "TIMESTAMP NOT NULL",
+      "venue_name": "TEXT",
+      "location": "TEXT",
+      "city": "TEXT",
+      "state": "TEXT",
+      "registration_fee": "DECIMAL(10,2)",
+      "registration_link": "TEXT",
+      "description": "TEXT",
+      "images": "TEXT[]",
+      "max_players": "INT",
+      "bracket_embed_code": "TEXT",
+      "format": "TEXT",
+      "zip_code": "TEXT",
+      "registration_open_date": "TIMESTAMP",
+      "registration_close_date": "TIMESTAMP",
+      "surface_type": "TEXT",
+      "ball_type": "TEXT",
+      "prize_money": "INT",
+      "amenities": "TEXT[]",
+      "rules": "TEXT",
+      "prizes": "TEXT",
+      "weather_policy": "TEXT",
+      "withdrawal_policy": "TEXT",
+      "refund_policy": "TEXT"
+    },
+
+    "tournament_event_groups": {
+      "id": "TEXT PK",
+      "name": "TEXT NOT NULL",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "registration_fee": "DECIMAL(10,2)"
+    },
+
+    "tournament_event": {
+      "id": "TEXT PK",
+      "name": "TEXT NOT NULL",
+      "event_group_id": "TEXT FK -> tournament_event_groups.id",
+      "fee": "DECIMAL(10,2)",
+      "event_type": "TEXT",
+      "bracket_type": "bracket_type",
+      "gender_type": "TEXT",
+      "skill_level": "TEXT",
+      "age_group": "TEXT",
+      "description": "TEXT",
+      "max_participants": "INT",
+      "min_participants": "INT",
+      "early_bird_end_date": "TIMESTAMP",
+      "early_bird_fee": "INT",
+      "sort_order": "INT",
+      "event_date": "TIMESTAMP",
+      "check_in_time": "TIMESTAMP",
+      "bracket_status": "bracket_status",
+      "require_partner": "BOOLEAN",
+      "age_restrictions": "BOOLEAN DEFAULT false",
+      "skill_level_restrictions": "BOOLEAN DEFAULT false",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "is_merged": "BOOLEAN DEFAULT false",
+      "parent_event_id": "TEXT",
+      "config": "JSONB DEFAULT {}"
+    },
+
+    "venue": {
+      "id": "TEXT PK",
+      "name": "TEXT",
+      "location": "TEXT",
+      "street": "TEXT",
+      "city": "TEXT",
+      "state": "TEXT",
+      "country": "TEXT",
+      "zip_code": "TEXT",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "court": {
+      "id": "TEXT PK",
+      "name": "TEXT",
+      "location": "TEXT",
+      "type": "TEXT",
+      "venue_id": "TEXT FK -> venue.id",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "court_desks": {
+      "id": "TEXT PK",
+      "name": "TEXT",
+      "venue_id": "TEXT FK -> venue.id",
+      "assignee": "TEXT",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "pods": {
+      "id": "TEXT PK",
+      "name": "TEXT",
+      "assigned_to": "TEXT",
+      "court_desk_id": "TEXT FK -> court_desks.id",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "brackets": {
+      "id": "UUID PK",
+      "event_id": "TEXT FK -> tournament_event.id",
+      "name": "TEXT",
+      "type": "bracket_type",
+      "config": "JSONB DEFAULT {}",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "bracket_stages": {
+      "id": "UUID PK",
+      "bracket_id": "UUID FK -> brackets.id",
+      "type": "stage_type",
+      "name": "TEXT",
+      "stage_order": "INT",
+      "config": "JSONB DEFAULT {}"
+    },
+
+    "matches": {
+      "id": "UUID PK",
+      "bracket_id": "UUID FK -> brackets.id",
+      "stage_id": "UUID FK -> bracket_stages.id",
+      "group_id": "UUID",
+      "round_number": "INT",
+      "sequence_in_round": "INT",
+      "best_of": "INT DEFAULT 3",
+      "target_score": "INT DEFAULT 11",
+      "win_by": "INT DEFAULT 2",
+      "scheduled_at": "TIMESTAMP",
+      "court_label": "TEXT",
+      "status": "match_status",
+      "winner_profile_id": "TEXT",
+      "notes": "TEXT",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+     "registrations": {
+      "id": "TEXT PK",
+      "user_id": "TEXT FK -> users.id",
+      "profile_id": "TEXT FK -> user_profiles.id",
+      "event_id": "TEXT FK -> tournament_event.id",
+      "status": "TEXT",
+      "queue_status": "registration_status DEFAULT 'registered'",
+      "registered_at": "TIMESTAMP DEFAULT now()",
+      "checked_in_date": "TIMESTAMP",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "partner_id": "TEXT FK -> user_profiles.id",
+      "needs_partner": "BOOLEAN DEFAULT false",
+      "team_id": "TEXT FK -> teams.id",
+      "registration_type": "TEXT DEFAULT 'individual'",
+      "payment_id": "TEXT FK -> payments.id ON DELETE SET NULL",
+      "registration_cart_id": "TEXT FK -> registration_cart.id ON DELETE SET NULL"
+    },
+
+    "payments": {
+      "id": "TEXT PK",
+      "user_id": "TEXT FK -> users.id",
+      "amount": "DECIMAL(10,2) NOT NULL",
+      "status": "TEXT NOT NULL",
+      "payment_date": "TIMESTAMP DEFAULT now()",
+      "payment_method": "TEXT",
+      "transaction_id": "TEXT",
+      "director_payout": "DECIMAL(10,2)",
+      "payment_type": "TEXT DEFAULT 'tournament_registration'",
+      "platform_fee": "DECIMAL(10,2)",
+      "stripe_connected_account_id": "TEXT",
+      "stripe_payment_intent_id": "TEXT UNIQUE",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "stripe_transfer_id": "TEXT",
+      "stripe_charge_id": "TEXT",
+      "stripe_balance_transaction": "TEXT",
+      "stripe_receipt_url": "TEXT",
+      "currency": "TEXT DEFAULT 'usd'",
+      "stripe_event_type": "TEXT",
+      "metadata": "JSONB DEFAULT {}"
+    },
+
+    "coupons": {
+      "id": "TEXT PK",
+      "code": "TEXT NOT NULL",
+      "club_id": "TEXT FK -> clubs.id",
+      "name": "TEXT",
+      "description": "TEXT",
+      "discount_type": "discount_type NOT NULL",
+      "discount_value": "DECIMAL(10,2)",
+      "min_purchase_amount": "DECIMAL(10,2)",
+      "max_discount_amount": "DECIMAL(10,2)",
+      "usage_limit": "INT",
+      "usage_count": "INT DEFAULT 0",
+      "per_user_limit": "INT DEFAULT 1",
+      "valid_from": "TIMESTAMP",
+      "valid_until": "TIMESTAMP",
+      "is_active": "BOOLEAN DEFAULT true",
+      "created_by": "TEXT FK -> users.id",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "tournament_coupons": {
+      "id": "TEXT PK",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "coupon_id": "TEXT FK -> coupons.id",
+      "created_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "registration_cart": {
+      "id": "TEXT PK",
+      "user_id": "TEXT FK -> users.id",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "original_amount": "DECIMAL(10,2)",
+      "discount_amount": "DECIMAL(10,2)",
+      "final_amount": "DECIMAL(10,2)",
+      "registration_fee": "DECIMAL(10,2)",
+      "payment_id": "TEXT FK -> payments.id ON DELETE SET NULL",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "registration_cart_coupons": {
+      "id": "TEXT PK",
+      "registration_cart_id": "TEXT FK -> registration_cart.id",
+      "coupon_id": "TEXT FK -> coupons.id",
+      "discount_amount": "DECIMAL(10,2)",
+      "created_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "sanctioning_bodies": {
+      "id": "TEXT PK",
+      "name": "TEXT UNIQUE NOT NULL",
+      "logo": "TEXT",
+      "website": "TEXT",
+      "is_active": "BOOLEAN DEFAULT true",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "user_sanctioning_bodies": {
+      "id": "TEXT PK",
+      "user_id": "TEXT FK -> users.id",
+      "sanctioning_body_id": "TEXT FK -> sanctioning_bodies.id",
+      "role": "TEXT DEFAULT 'admin'",
+      "assigned_at": "TIMESTAMP DEFAULT now()",
+      "assigned_by": "TEXT FK -> users.id",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "tournament_sanctioning_requests": {
+      "id": "TEXT PK",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "sanctioning_body_id": "TEXT FK -> sanctioning_bodies.id",
+      "status": "sanctioning_status DEFAULT 'PENDING'",
+      "requested_at": "TIMESTAMP DEFAULT now()",
+      "approved_at": "TIMESTAMP",
+      "rejected_at": "TIMESTAMP",
+      "reviewed_by": "TEXT FK -> users.id",
+      "notes": "TEXT",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "updated_at": "TIMESTAMP DEFAULT now()"
+    },
+
+    "print_jobs": {
+      "id": "UUID PK",
+      "tournament_id": "TEXT FK -> tournaments.id",
+      "event_id": "TEXT",
+      "match_id": "UUID",
+      "division_name": "TEXT",
+      "match_identifier": "TEXT",
+      "pdf_url": "TEXT",
+      "s3_key": "TEXT",
+      "status": "print_job_status DEFAULT 'pending'",
+      "print_settings": "JSONB",
+      "metadata": "JSONB DEFAULT {}",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "printed_at": "TIMESTAMP",
+      "error_message": "TEXT"
+    },
+
+    "print_api_keys": {
+      "id": "UUID PK",
+      "tournament_id": "TEXT UNIQUE FK -> tournaments.id",
+      "api_key": "TEXT",
+      "key_prefix": "TEXT",
+      "expires_at": "TIMESTAMP",
+      "is_active": "BOOLEAN DEFAULT true",
+      "created_at": "TIMESTAMP DEFAULT now()",
+      "created_by": "TEXT FK -> users.id",
+      "last_used_at": "TIMESTAMP",
+      "agent_status": "print_agent_status DEFAULT 'offline'",
+      "hostname": "TEXT",
+      "agent_version": "TEXT",
+      "error_message": "TEXT",
+      "last_heartbeat_at": "TIMESTAMP"
+    }
+  }
+}
